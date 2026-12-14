@@ -163,6 +163,7 @@ body::after {
 }
 
 .menu button,
+.menu a,
 .panel button,
 .panel a {
   display: block;
@@ -185,7 +186,13 @@ body::after {
   -webkit-font-smoothing: none;
 }
 
-.menu button + button { margin-top: .28em; }
+.menu > :is(button, a) + :is(button, a) { margin-top: .28em; }
+
+.menu-note {
+  margin: .2em 0 .42em 4ch;
+  white-space: normal;
+  font-size: .86em;
+}
 
 button:hover,
 button:focus,
@@ -374,6 +381,8 @@ a:focus {
 
         <nav class="menu" aria-label="Main menu">
           <button type="button" data-command="r">[R] RUN KILLBOX PROGRAM.</button>
+          <a href="https://winter-commute.matadorian-gray.chatgpt.site">[W] TRY WINTER COMMUTE.</a>
+          <div class="menu-note">WINTER CYCLISTS WANTED FOR TESTING.</div>
           <button type="button" data-command="a">[A] LOAD ABOUT FILE.</button>
           <button type="button" data-command="c">[C] LOAD CONTACT FILE.</button>
           <button type="button" data-command="b">[B] OPEN BLOG.</button>
@@ -430,6 +439,7 @@ a:focus {
         <div class="line">VALID COMMANDS:</div>
         <div class="spacer"></div>
         <div class="line indent">R&nbsp;&nbsp;RUN KILLBOX PROGRAM.</div>
+        <div class="line indent">W&nbsp;&nbsp;TRY WINTER COMMUTE.</div>
         <div class="line indent">A&nbsp;&nbsp;LOAD ABOUT FILE.</div>
         <div class="line indent">C&nbsp;&nbsp;LOAD CONTACT FILE.</div>
         <div class="line indent">B&nbsp;&nbsp;OPEN BLOG.</div>
@@ -530,6 +540,11 @@ function handleCommand(value) {
     return;
   }
 
+  if (["w", "winter commute", "try winter commute"].includes(v)) {
+    window.location.href = "https://winter-commute.matadorian-gray.chatgpt.site";
+    return;
+  }
+
   if (["a", "about", "about file", "load about", "load about file", "2"].includes(v)) {
     show(aboutView, "about");
     return;
@@ -605,6 +620,7 @@ document.addEventListener("keydown", event => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
 
   if (event.key === "Enter") {
+    if (event.target.closest?.("a[href]")) return;
     event.preventDefault();
     handleCommand();
     return;
