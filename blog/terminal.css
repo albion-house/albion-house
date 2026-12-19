@@ -1,3 +1,4 @@
+@import url("/assets/ui/terminal.css");
 :root {
   color-scheme: dark;
   --screen: #001207;
@@ -19,10 +20,10 @@ body::before {
 .screen {
   width: min(calc(100% - 1.5rem), 52rem); margin: clamp(.75rem, 5vw, 3rem) auto;
   padding: clamp(1.1rem, 4.5vw, 3.25rem);
-  border: 1px solid rgba(216,255,228,.26); box-shadow: inset 0 0 22px rgba(0,0,0,.5);
+  border: 2px solid var(--ah-frame); background: var(--ah-screen);
 }
 nav { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; margin-bottom: 1.5rem; }
-.terminal, h1, h2 { font-family: "Apple II Pro", "Courier New", Courier, monospace; }
+.terminal, h1, h2 { font-family: var(--ah-bitmap); font-synthesis: none; text-transform: uppercase; }
 .terminal { font-size: .875rem; text-transform: uppercase; }
 .command, .meta { color: var(--dim); }
 a { color: var(--soft); text-underline-offset: .18em; }
@@ -35,3 +36,6 @@ h2 { font-size: clamp(1.05rem, 2.2vw, 1.35rem); line-height: 1.45; margin: .3rem
 article .text { margin-top: 1.65rem; max-width: 68ch; }
 article .text p { margin: 0 0 1.25em; }
 footer { border-top: 1px solid var(--dim); padding-top: 1rem; margin-top: 2rem; }
+
+.screen .text h2{font-weight:400;color:var(--ah-text)}
+.entry, footer{border-color:var(--ah-rule)}

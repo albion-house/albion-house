@@ -7,7 +7,7 @@
 <title>Albion House Labs</title>
 <meta name="description" content="Side projects and odd little tools from Albion House.">
 <link rel="canonical" href="https://albionhouse.games/labs/">
-<link href="https://fonts.cdnfonts.com/css/apple-ii-pro" rel="stylesheet">
+<link rel="stylesheet" href="/assets/ui/terminal.css">
 <style>
 :root{color-scheme:dark;--screen:#001207;--light:#d8ffe4;--soft:#bfffd0;--dim:#89cb9a}
 *{box-sizing:border-box}
@@ -34,6 +34,16 @@ footer{margin-top:clamp(1.8rem,5vw,3rem)}
 .back{display:inline-block;color:var(--dim);padding:.2em 0}
 @media(min-width:1150px){.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}.entry h2{font-size:clamp(16px,1.55vw,21px)}}
 @media(max-width:640px){main{max-width:30rem}.catalog{grid-template-columns:1fr;gap:1rem}h2{font-size:clamp(12px,3.8vw,17px)}.command,.back{min-height:44px;align-content:center}}
+
+body { font-family: var(--ah-bitmap); background: var(--ah-screen); }
+main {
+  width: min(calc(100% - 24px), 74rem);
+  margin: clamp(12px, 4vw, 40px) auto;
+  border: 2px solid var(--ah-frame);
+}
+header { border-bottom-color: var(--ah-rule); }
+.crumb,.back { color: var(--ah-soft); }
+@media(max-width:640px){main{max-width:30rem}}
 </style>
 </head>
 <body>
