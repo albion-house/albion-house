@@ -381,13 +381,13 @@ a:focus {
         <div class="menu-title">FREQUENTLY USED CONTROL CHARACTERS:</div>
 
         <nav class="menu" aria-label="Main menu">
-          <button type="button" data-command="r">[R] RUN KILLBOX PROGRAM.</button>
-          <a href="https://winter-commute.matadorian-gray.chatgpt.site">[W] TRY WINTER COMMUTE.</a>
+          <button type="button" data-command="r">[R] BRUN KILLBOX.</button>
+          <a href="https://winter-commute.matadorian-gray.chatgpt.site">[W] RUN WINTER COMMUTE.</a>
           <div class="menu-note">WINTER CYCLISTS WANTED FOR TESTING.</div>
-          <button type="button" data-command="a">[A] LOAD ABOUT FILE.</button>
-          <button type="button" data-command="c">[C] LOAD CONTACT FILE.</button>
-          <button type="button" data-command="b">[B] OPEN BLOG.</button>
-          <button type="button" data-command="l">[L] OPEN LABS.</button>
+          <button type="button" data-command="a">[A] READ ABOUT FILE.</button>
+          <button type="button" data-command="c">[C] READ CONTACT FILE.</button>
+          <button type="button" data-command="b">[B] CATALOG BLOG.</button>
+          <button type="button" data-command="l">[L] CATALOG LABS.</button>
         </nav>
 
         <div class="help-line">(FOR HELP, ENTER "?")</div>
@@ -397,7 +397,7 @@ a:focus {
       </section>
 
       <section id="aboutView" class="panel hidden" tabindex="-1">
-        <div class="line sys">LOAD ABOUT FILE.</div>
+        <div class="line sys">READ ABOUT FILE.</div>
         <div class="spacer"></div>
         <div class="line center">ABOUT ALBION HOUSE</div>
         <div class="spacer"></div>
@@ -416,7 +416,7 @@ a:focus {
       </section>
 
       <section id="contactView" class="panel hidden" tabindex="-1">
-        <div class="line sys">LOAD CONTACT FILE.</div>
+        <div class="line sys">READ CONTACT FILE.</div>
         <div class="spacer"></div>
         <div class="line center">CONTACT ALBION HOUSE</div>
         <div class="spacer"></div>
@@ -434,18 +434,18 @@ a:focus {
       </section>
 
       <section id="helpView" class="panel hidden" tabindex="-1">
-        <div class="line sys">LOAD HELP FILE.</div>
+        <div class="line sys">READ HELP FILE.</div>
         <div class="spacer"></div>
         <div class="line center">HELP</div>
         <div class="spacer"></div>
         <div class="line">VALID COMMANDS:</div>
         <div class="spacer"></div>
-        <div class="line indent">R&nbsp;&nbsp;RUN KILLBOX PROGRAM.</div>
-        <div class="line indent">W&nbsp;&nbsp;TRY WINTER COMMUTE.</div>
-        <div class="line indent">A&nbsp;&nbsp;LOAD ABOUT FILE.</div>
-        <div class="line indent">C&nbsp;&nbsp;LOAD CONTACT FILE.</div>
-        <div class="line indent">B&nbsp;&nbsp;OPEN BLOG.</div>
-        <div class="line indent">L&nbsp;&nbsp;OPEN LABS.</div>
+        <div class="line indent">R&nbsp;&nbsp;BRUN KILLBOX.</div>
+        <div class="line indent">W&nbsp;&nbsp;RUN WINTER COMMUTE.</div>
+        <div class="line indent">A&nbsp;&nbsp;READ ABOUT FILE.</div>
+        <div class="line indent">C&nbsp;&nbsp;READ CONTACT FILE.</div>
+        <div class="line indent">B&nbsp;&nbsp;CATALOG BLOG.</div>
+        <div class="line indent">L&nbsp;&nbsp;CATALOG LABS.</div>
         <div class="line indent">?&nbsp;&nbsp;DISPLAY HELP.</div>
         <div class="line indent">0&nbsp;&nbsp;RETURN TO MAIN MENU.</div>
         <div class="spacer"></div>
@@ -531,7 +531,7 @@ function runKillbox() {
 }
 
 function handleCommand(value) {
-  const v = String(value || getCommand()).trim().toLowerCase().replace(/\s+/g, " ");
+  const v = String(value || getCommand()).trim().toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
 
   if (v === "" || v === "0" || v === "home" || v === "menu" || v === "return" || v === "main menu") {
     returnHome();
@@ -543,22 +543,22 @@ function handleCommand(value) {
     return;
   }
 
-  if (["w", "winter commute", "try winter commute"].includes(v)) {
+  if (["w", "winter commute", "try winter commute", "run winter commute"].includes(v)) {
     window.location.href = "https://winter-commute.matadorian-gray.chatgpt.site";
     return;
   }
 
-  if (["a", "about", "about file", "load about", "load about file", "2"].includes(v)) {
+  if (["a", "about", "about file", "load about", "load about file", "read about", "read about file", "2"].includes(v)) {
     show(aboutView, "about");
     return;
   }
 
-  if (["c", "contact", "contact file", "load contact", "load contact file", "email", "3"].includes(v)) {
+  if (["c", "contact", "contact file", "load contact", "load contact file", "read contact", "read contact file", "email", "3"].includes(v)) {
     show(contactView, "contact");
     return;
   }
 
-  if (["l", "labs", "open labs", "albion house labs"].includes(v)) {
+  if (["l", "labs", "open labs", "catalog labs", "albion house labs"].includes(v)) {
     window.location.href = "./labs/";
     return;
   }
@@ -568,7 +568,7 @@ function handleCommand(value) {
     return;
   }
 
-  if (["?", "help", "additional functions", "additional functions menu", "4"].includes(v)) {
+  if (["?", "help", "additional functions", "additional functions menu", "read help", "read help file", "4"].includes(v)) {
     show(helpView, "help");
     return;
   }
