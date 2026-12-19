@@ -381,7 +381,7 @@ a:focus {
         <div class="menu-title">MAIN MENU</div>
 
         <nav class="menu" aria-label="Main menu">
-          <button type="button" data-command="r">R - KILLBOX</button>
+          <button type="button" data-command="k">K - KILLBOX</button>
           <a href="https://winter-commute.matadorian-gray.chatgpt.site">W - WINTER COMMUTE</a>
           <button type="button" data-command="a">A - ABOUT</button>
           <button type="button" data-command="c">C - CONTACT</button>
@@ -439,7 +439,7 @@ a:focus {
         <div class="spacer"></div>
         <div class="line">VALID COMMANDS:</div>
         <div class="spacer"></div>
-        <div class="line indent">R&nbsp;&nbsp;RUN KILLBOX.</div>
+        <div class="line indent">K&nbsp;&nbsp;RUN KILLBOX.</div>
         <div class="line indent">W&nbsp;&nbsp;RUN WINTER COMMUTE.</div>
         <div class="line indent">A&nbsp;&nbsp;READ ABOUT FILE.</div>
         <div class="line indent">C&nbsp;&nbsp;READ CONTACT FILE.</div>
@@ -537,7 +537,7 @@ function handleCommand(value) {
     return;
   }
 
-  if (["r", "run", "run killbox", "killbox", "killbox program", "brun killbox", "1"].includes(v)) {
+  if (["k", "r", "run", "run killbox", "killbox", "killbox program", "brun killbox", "1"].includes(v)) {
     runKillbox();
     return;
   }
