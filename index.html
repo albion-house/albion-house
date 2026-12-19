@@ -204,6 +204,10 @@ a:focus {
   text-shadow: none;
 }
 
+.labs-foot { margin: .9em 0 0 5ch; font-size: .8em; }
+.labs-foot a { color: var(--phosphor-dim); }
+.labs-foot a:hover, .labs-foot a:focus { color: var(--screen-bg); }
+
 .help-line {
   margin-left: 7ch;
   margin-top: 1.02em;
@@ -392,6 +396,7 @@ a:focus {
         <div class="prompt-line">ENTER YOUR SELECTION OR RETURN</div>
         <div class="input-line" id="inputLine">]<input id="commandInput" type="text" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="Command input" /><span class="cursor" aria-hidden="true"></span></div>
         <div id="message" class="message"></div>
+        <footer class="labs-foot"><a href="./labs/">[L] ALBION HOUSE LABS.</a></footer>
       </section>
 
       <section id="aboutView" class="panel hidden" tabindex="-1">
@@ -552,6 +557,11 @@ function handleCommand(value) {
 
   if (["c", "contact", "contact file", "load contact", "load contact file", "email", "3"].includes(v)) {
     show(contactView, "contact");
+    return;
+  }
+
+  if (["l", "labs", "open labs", "albion house labs"].includes(v)) {
+    window.location.href = "./labs/";
     return;
   }
 
