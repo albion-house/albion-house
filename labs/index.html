@@ -19,8 +19,7 @@ a:focus-visible{outline:2px dashed var(--light);outline-offset:4px}
 .back:hover,.crumb a:hover{background:var(--light);color:var(--screen)}
 .entry,.entry .command{-webkit-tap-highlight-color:transparent}
 .entry:focus-visible{outline:none}
-.entry:focus-visible .command{text-decoration:underline;text-underline-offset:.3em}
-@media(hover:hover) and (pointer:fine){.entry:hover .command{text-decoration:underline;text-underline-offset:.3em}}
+.entry:focus-visible .command::before{content:">" / "";position:absolute;left:-1ch;color:var(--light);pointer-events:none}
 .crumb{color:var(--dim);margin:0}
 header{text-align:center;border-bottom:1px solid var(--soft);padding:clamp(1.35rem,5vw,3rem) 0 clamp(1rem,3vw,2rem)}
 h1{font-size:clamp(19px,4.65vw,58px);font-weight:400;line-height:1.22;margin:0 0 .35em;text-wrap:balance}
@@ -30,7 +29,7 @@ header p{margin:0;color:var(--soft)}
 img{width:100%;height:auto;display:block;image-rendering:pixelated}
 h2{font-size:clamp(12px,1.85vw,23px);font-weight:400;line-height:1.45;margin:.36em 0 .4em}
 .entry p{color:var(--soft);margin:0 0 .6em}
-.command{display:inline-block;padding:.25em 0;min-height:2.75em}
+.command{position:relative;display:inline-block;padding:.25em 0;min-height:2.75em}
 footer{margin-top:clamp(1.8rem,5vw,3rem)}
 .back{display:inline-block;color:var(--dim);padding:.2em 0}
 @media(min-width:1150px){.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}.entry h2{font-size:clamp(16px,1.55vw,21px)}}
