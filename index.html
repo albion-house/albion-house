@@ -480,6 +480,33 @@ a:focus {
 @media(max-width:600px){
   .terminal.view-panel { padding-top: .9rem; }
 }
+
+/* Use one physical frame for the home screen and its text panels. */
+.apple-screen:has(.terminal.view-panel) {
+  width: min(100%, 578px);
+  min-height: 0;
+  height: auto;
+  aspect-ratio: auto;
+  overflow: visible;
+}
+.apple-screen:has(.terminal.view-panel)::before,
+.apple-screen:has(.terminal.view-panel)::after { display: none; }
+.terminal.view-panel {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+  transform: none;
+  padding: clamp(18px, 6.7vw, 38px);
+}
+#aboutView,#contactView,#helpView,#runView {
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  font-family: "Albion Bitmap", "Courier New", monospace;
+}
+.panel .back-home { margin-top: 1.5em; }
 </style>
 </head>
 <body>
@@ -526,7 +553,7 @@ a:focus {
 
         <p class="copy">Albion House is named after the place where it started. We are still making games.</p>
 
-        <button type="button" data-command="home">[RETURN] MAIN MENU</button>
+        <button class="back-home" type="button" data-command="home">&lt; BACK TO ALBION HOUSE</button>
       </section>
 
       <section id="contactView" class="panel hidden" tabindex="-1">
@@ -544,7 +571,7 @@ a:focus {
         <div class="line">THE OPERATOR WILL RESPOND WHEN THE</div>
         <div class="line">TERMINAL IS NEXT CHECKED.</div>
         <div class="spacer"></div>
-        <button type="button" data-command="home">[RETURN] MAIN MENU</button>
+        <button class="back-home" type="button" data-command="home">&lt; BACK TO ALBION HOUSE</button>
       </section>
 
       <section id="helpView" class="panel hidden" tabindex="-1">
@@ -561,14 +588,14 @@ a:focus {
         <div class="line indent">B&nbsp;&nbsp;CATALOG BLOG.</div>
         <div class="line indent">L&nbsp;&nbsp;CATALOG LABS.</div>
         <div class="line indent">?&nbsp;&nbsp;DISPLAY HELP.</div>
-        <div class="line indent">0&nbsp;&nbsp;RETURN TO MAIN MENU.</div>
+        <div class="line indent">0&nbsp;&nbsp;BACK TO ALBION HOUSE.</div>
         <div class="spacer"></div>
         <div class="line">SYSTEM STATUS:</div>
         <div class="spacer"></div>
         <div class="line indent">KILLBOX PROGRAM: ALPHA</div>
         <div class="line indent">TERMINAL: STILL RUNNING</div>
         <div class="spacer"></div>
-        <button type="button" data-command="home">[RETURN] MAIN MENU</button>
+        <button class="back-home" type="button" data-command="home">&lt; BACK TO ALBION HOUSE</button>
       </section>
 
       <section id="runView" class="panel hidden" tabindex="-1">

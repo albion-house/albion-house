@@ -39,3 +39,7 @@ footer { border-top: 1px solid var(--dim); padding-top: 1rem; margin-top: 2rem; 
 
 .screen .text h2{font-weight:400;color:var(--ah-text)}
 .entry, footer{border-color:var(--ah-rule)}
+
+.screen .back-row{border:0;padding-top:0}
+.screen .back-home{color:var(--ah-soft);text-decoration:none;}
+.screen .back-home:is(:hover,:focus-visible){color:var(--ah-screen)}
