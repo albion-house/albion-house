@@ -204,9 +204,6 @@ a:focus {
   text-shadow: none;
 }
 
-.labs-foot { margin: .9em 0 0 5ch; font-size: .8em; }
-.labs-foot a { color: var(--phosphor-dim); }
-.labs-foot a:hover, .labs-foot a:focus { color: var(--screen-bg); }
 
 .help-line {
   margin-left: 7ch;
@@ -390,13 +387,13 @@ a:focus {
           <button type="button" data-command="a">[A] LOAD ABOUT FILE.</button>
           <button type="button" data-command="c">[C] LOAD CONTACT FILE.</button>
           <button type="button" data-command="b">[B] OPEN BLOG.</button>
+          <button type="button" data-command="l">[L] OPEN LABS.</button>
         </nav>
 
         <div class="help-line">(FOR HELP, ENTER "?")</div>
         <div class="prompt-line">ENTER YOUR SELECTION OR RETURN</div>
         <div class="input-line" id="inputLine">]<input id="commandInput" type="text" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="Command input" /><span class="cursor" aria-hidden="true"></span></div>
         <div id="message" class="message"></div>
-        <footer class="labs-foot"><a href="./labs/">[L] ALBION HOUSE LABS.</a></footer>
       </section>
 
       <section id="aboutView" class="panel hidden" tabindex="-1">
@@ -448,6 +445,7 @@ a:focus {
         <div class="line indent">A&nbsp;&nbsp;LOAD ABOUT FILE.</div>
         <div class="line indent">C&nbsp;&nbsp;LOAD CONTACT FILE.</div>
         <div class="line indent">B&nbsp;&nbsp;OPEN BLOG.</div>
+        <div class="line indent">L&nbsp;&nbsp;OPEN LABS.</div>
         <div class="line indent">?&nbsp;&nbsp;DISPLAY HELP.</div>
         <div class="line indent">0&nbsp;&nbsp;RETURN TO MAIN MENU.</div>
         <div class="spacer"></div>
