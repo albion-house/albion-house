@@ -516,7 +516,10 @@ a:focus {
 .featured-program h1 { font:inherit; font-size:var(--home-large); line-height:1.25; color:var(--phosphor); margin:0 0 .35em; }
 .featured-program p { color:var(--phosphor-soft); margin:.5em 0; text-wrap:pretty; }
 .featured-program .beta { color:#a9d9b6; }
-.featured-program a { display:inline-block; padding:.45em 0; line-height:1.5; }
+.featured-program a { display:inline-block; padding:.45em 0; line-height:1.5; text-decoration:none; }
+.featured-program a:link, .featured-program a:visited { color:var(--phosphor); }
+.featured-program a:hover, .featured-program a:focus-visible { color:var(--screen-bg); background:var(--phosphor); }
+.featured-program a:focus-visible { outline:2px dashed var(--phosphor); outline-offset:3px; }
 #homeView .menu { display:flex; flex-wrap:wrap; gap:.25em 1.3em; margin-left:1em; font-size:var(--home-small); white-space:normal; }
 #homeView .menu button { min-height:2.5em; }
 @media(max-width:620px) {
