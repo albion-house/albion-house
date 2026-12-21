@@ -16,13 +16,20 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://albionhouse.games/radio/">
 <link rel="canonical" href="https://albionhouse.games/radio/">
+<link rel="stylesheet" href="/assets/ui/terminal.css">
 <style>
 html,body{margin:0;width:100%;height:100%;background:#16120e;color:#e5d9c5}
-iframe{display:block;width:100%;height:100%;height:100dvh;border:0}
+body{display:flex;flex-direction:column;height:100dvh}
+iframe{display:block;width:100%;flex:1;min-height:0;border:0}
+.radio-nav{background:#001207;padding:0 14px;font:12px/1.4 var(--ah-bitmap,monospace)}
+.radio-nav a,.radio-nav a:visited{display:inline-flex;min-height:44px;align-items:center;color:#d8ffe4;text-decoration:none}
+.radio-nav a:hover,.radio-nav a:focus-visible{color:#001207;background:#d8ffe4}
+.radio-nav a:focus-visible{outline:2px dashed #d8ffe4;outline-offset:2px}
 noscript a{color:inherit}
 </style>
 </head>
 <body>
+<nav class="radio-nav" aria-label="Back to main menu"><a class="back-home" href="/">&lt; BACK TO MAIN MENU</a></nav>
 <iframe title="Das Freakout Radio" src="https://radio.matadorian-gray.chatgpt.site/" allow="autoplay"></iframe>
 <noscript><p>Enable JavaScript to tune the radio.</p></noscript>
 </body>

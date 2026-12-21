@@ -507,6 +507,7 @@ a:focus {
   font-family: "Albion Bitmap", "Courier New", monospace;
 }
 .panel .back-home { margin-top: 1.5em; }
+.panel .back-top { display:block; margin:0 0 1.25em; min-height:44px; }
 
 /* Featured program: preserve the command interface below the artwork. */
 .apple-screen:has(#homeView:not(.hidden)) { width:min(100%, 920px); }
@@ -569,6 +570,7 @@ a:focus {
       </section>
 
       <section id="aboutView" class="panel hidden" tabindex="-1">
+        <button class="back-home back-top" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
         <div class="line sys">READ ABOUT FILE.</div>
         <div class="spacer"></div>
         <div class="line center">ABOUT ALBION HOUSE</div>
@@ -584,10 +586,11 @@ a:focus {
 
         <p class="copy">Albion House is named after the place where it started. We are still making games.</p>
 
-        <button class="back-home" type="button" data-command="home">&lt; BACK TO ALBION HOUSE</button>
+        <button class="back-home" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
       </section>
 
       <section id="contactView" class="panel hidden" tabindex="-1">
+        <button class="back-home back-top" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
         <div class="line sys">READ CONTACT FILE.</div>
         <div class="spacer"></div>
         <div class="line center">CONTACT ALBION HOUSE</div>
@@ -602,10 +605,11 @@ a:focus {
         <div class="line">THE OPERATOR WILL RESPOND WHEN THE</div>
         <div class="line">TERMINAL IS NEXT CHECKED.</div>
         <div class="spacer"></div>
-        <button class="back-home" type="button" data-command="home">&lt; BACK TO ALBION HOUSE</button>
+        <button class="back-home" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
       </section>
 
       <section id="helpView" class="panel hidden" tabindex="-1">
+        <button class="back-home back-top" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
         <div class="line sys">READ HELP FILE.</div>
         <div class="spacer"></div>
         <div class="line center">HELP</div>
@@ -618,14 +622,14 @@ a:focus {
         <div class="line indent">B&nbsp;&nbsp;CATALOG BLOG.</div>
         <div class="line indent">L&nbsp;&nbsp;CATALOG LABS.</div>
         <div class="line indent">?&nbsp;&nbsp;DISPLAY HELP.</div>
-        <div class="line indent">0&nbsp;&nbsp;BACK TO ALBION HOUSE.</div>
+        <div class="line indent">0&nbsp;&nbsp;BACK TO MAIN MENU.</div>
         <div class="spacer"></div>
         <div class="line">SYSTEM STATUS:</div>
         <div class="spacer"></div>
         <div class="line indent">KILLBOX PROGRAM: ALPHA</div>
         <div class="line indent">TERMINAL: STILL RUNNING</div>
         <div class="spacer"></div>
-        <button class="back-home" type="button" data-command="home">&lt; BACK TO ALBION HOUSE</button>
+        <button class="back-home" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
       </section>
 
       <section id="runView" class="panel hidden" tabindex="-1">
