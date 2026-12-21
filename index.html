@@ -507,6 +507,24 @@ a:focus {
   font-family: "Albion Bitmap", "Courier New", monospace;
 }
 .panel .back-home { margin-top: 1.5em; }
+
+/* Featured program: preserve the command interface below the artwork. */
+.apple-screen:has(#homeView:not(.hidden)) { width:min(100%, 920px); }
+#homeView .featured-program { display:grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap:clamp(16px,3vw,32px); align-items:center; padding:0 0 1.35em; margin:0 0 1.35em; border-bottom:1px solid var(--ah-rule); }
+.featured-art { aspect-ratio: 838 / 438; position:relative; overflow:hidden; background:#001207; }
+.featured-art img { position:absolute; width:177.57%; height:auto; max-width:none; left:-3.34%; top:-51.14%; display:block; }
+.featured-program h1 { font:inherit; font-size:var(--home-large); line-height:1.25; color:var(--phosphor); margin:0 0 .35em; }
+.featured-program p { color:var(--phosphor-soft); margin:.5em 0; text-wrap:pretty; }
+.featured-program .beta { color:#a9d9b6; }
+.featured-program a { display:inline-block; padding:.45em 0; line-height:1.5; }
+#homeView .menu { display:flex; flex-wrap:wrap; gap:.25em 1.3em; margin-left:1em; font-size:var(--home-small); white-space:normal; }
+#homeView .menu button { min-height:2.5em; }
+@media(max-width:620px) {
+  #homeView .featured-program { grid-template-columns:1fr; gap:1em; }
+  .featured-program a { min-height:44px; align-content:center; }
+  #homeView .menu button { min-height:44px; }
+}
+
 </style>
 </head>
 <body>
@@ -520,11 +538,21 @@ a:focus {
           <div>FOUND IN A BASEMENT. STILL RUNNING.</div>
         </div>
 
+        <section class="featured-program" aria-labelledby="featured-title">
+          <div class="featured-art" role="img" aria-label="Green-screen pixel art of a cyclist under a streetlamp on a snowy neighborhood street.">
+            <img src="/assets/winter-commute-feature.webp" width="800" height="569" alt="">
+          </div>
+          <div>
+            <h1 id="featured-title">WINTER COMMUTE</h1>
+            <p class="beta">[ BETA ]</p>
+            <p>WHAT TO WEAR ON YOUR NEXT WINTER RIDE.</p>
+            <a href="https://winter-commute.matadorian-gray.chatgpt.site">W - RUN WINTER COMMUTE</a>
+          </div>
+        </section>
+
         <div class="menu-title">MAIN MENU</div>
 
         <nav class="menu" aria-label="Main menu">
-          <button type="button" data-command="k">K - KILLBOX</button>
-          <a href="https://winter-commute.matadorian-gray.chatgpt.site">W - WINTER COMMUTE</a>
           <button type="button" data-command="a">A - ABOUT</button>
           <button type="button" data-command="c">C - CONTACT</button>
           <button type="button" data-command="b">B - BLOG</button>
@@ -581,7 +609,6 @@ a:focus {
         <div class="spacer"></div>
         <div class="line">VALID COMMANDS:</div>
         <div class="spacer"></div>
-        <div class="line indent">K&nbsp;&nbsp;RUN KILLBOX.</div>
         <div class="line indent">W&nbsp;&nbsp;RUN WINTER COMMUTE.</div>
         <div class="line indent">A&nbsp;&nbsp;READ ABOUT FILE.</div>
         <div class="line indent">C&nbsp;&nbsp;READ CONTACT FILE.</div>
@@ -679,7 +706,7 @@ function handleCommand(value) {
     return;
   }
 
-  if (["k", "r", "run", "run killbox", "killbox", "killbox program", "brun killbox", "1"].includes(v)) {
+  if (["run killbox", "killbox", "killbox program"].includes(v)) {
     runKillbox();
     return;
   }
