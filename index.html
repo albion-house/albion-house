@@ -541,6 +541,19 @@ a:focus {
 #homeView .menu button:is(:hover,:focus-visible,:active) .command-text, #homeView .featured-program a:is(:hover,:focus-visible,:active) .command-text, .panel button.back-home:is(:hover,:focus-visible,:active) .command-text { background:var(--ah-text);color:var(--ah-screen); }
 #homeView .home-menu-block { padding-bottom:1.35em; margin-bottom:1.35em; border-bottom:1px solid var(--ah-rule); }
 #homeView .featured-art img { filter:url(#commute-phosphor); }
+/* Compact terminal main menu: keep touch targets, remove blank vertical space. */
+#homeView .title-box { margin-bottom:.7em; }
+#homeView .menu-title { margin:0 0 .1em 1em; }
+#homeView .menu { gap:0 .9em; margin-left:1em; }
+#homeView .menu > button + button { margin-top:0; }
+#homeView .menu button { min-height:2em; }
+#homeView .prompt-line { margin-top:.15em; }
+#homeView .input-line { margin-top:.2em; }
+#homeView .home-menu-block { padding-bottom:.5em; margin-bottom:.65em; }
+@media(max-width:620px) {
+  #homeView .menu { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .4em; }
+  #homeView .menu button { min-height:44px; width:100%; }
+}
 </style>
 </head>
 <body>
