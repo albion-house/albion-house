@@ -8,10 +8,10 @@
 }
 :root {
   --ah-screen: #0a150b;
-  --ah-frame: #427047;
-  --ah-rule: #427047;
+  --ah-frame: var(--ah-text);
+  --ah-rule: var(--ah-text);
   --ah-text: #a7ff87;
-  --ah-copy: #d3ffc1;
-  --ah-soft: #9ec295;
+  --ah-copy: var(--ah-text);
+  --ah-soft: var(--ah-text);
   --ah-bitmap: "Albion Bitmap", "Courier New", Courier, monospace;
 }

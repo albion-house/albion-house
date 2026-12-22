@@ -533,6 +533,16 @@ a:focus {
   #homeView .menu button { min-height:44px; }
 }
 
+
+/* IIe text mode: one phosphor color; reverse video marks explicit controls. */
+#homeView .menu button, #homeView .featured-program a, .panel button.back-home {
+  background: var(--ah-text); color: var(--ah-screen); padding-inline: .35em; text-shadow: none;
+}
+#homeView .menu :is(button,a):focus:not(:focus-visible) { background: var(--ah-text); color: var(--ah-screen); }
+#homeView .menu button:is(:hover,:focus-visible), #homeView .featured-program a:is(:hover,:focus-visible), .panel button.back-home:is(:hover,:focus-visible) {
+  background: var(--ah-screen); color: var(--ah-text); outline: 2px solid var(--ah-text); outline-offset: 2px;
+}
+#homeView .menu > button + button { margin-top:.4em; }
 </style>
 </head>
 <body>

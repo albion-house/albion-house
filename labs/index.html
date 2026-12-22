@@ -53,6 +53,11 @@ main {
 header { border-bottom-color: var(--ah-rule); }
 .crumb,.back { color: var(--ah-soft); }
 @media(max-width:640px){main{max-width:30rem}}
+
+/* Only the command chips are inverse; descriptions and artwork stay normal. */
+.entry .command,.back { background:var(--ah-text);color:var(--ah-screen);padding-inline:.35em; }
+.entry:is(:hover,:focus-visible) .command,.back:is(:hover,:focus-visible) { background:var(--ah-screen);color:var(--ah-text);outline:2px solid var(--ah-text);outline-offset:2px; }
+.entry:focus-visible .command::before { content:none; }
 </style>
 </head>
 <body>
