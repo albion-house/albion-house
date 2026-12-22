@@ -44,6 +44,6 @@ footer { border-top: 1px solid var(--dim); padding-top: 1rem; margin-top: 2rem; 
 .screen .back-home{color:var(--ah-soft);text-decoration:none;}
 .screen .back-home:is(:hover,:focus-visible){color:var(--ah-screen)}
 
-/* Reverse video on navigation controls, not prose links. */
-.screen .back-home { display:inline-block;background:var(--ah-text);color:var(--ah-screen);padding:.25em .45em; }
-.screen .back-home:is(:hover,:focus-visible){color:var(--ah-text);background:var(--ah-screen);outline:2px solid var(--ah-text);outline-offset:2px;}
+
+.screen .back-home { color:var(--ah-text);background:transparent; }
+.screen .back-home:is(:hover,:focus-visible){color:var(--ah-screen);background:var(--ah-text);outline:none;}

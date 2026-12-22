@@ -534,18 +534,17 @@ a:focus {
 }
 
 
-/* IIe text mode: one phosphor color; reverse video marks explicit controls. */
-#homeView .menu button, #homeView .featured-program a, .panel button.back-home {
-  background: var(--ah-text); color: var(--ah-screen); padding-inline: .35em; text-shadow: none;
-}
-#homeView .menu :is(button,a):focus:not(:focus-visible) { background: var(--ah-text); color: var(--ah-screen); }
-#homeView .menu button:is(:hover,:focus-visible), #homeView .featured-program a:is(:hover,:focus-visible), .panel button.back-home:is(:hover,:focus-visible) {
-  background: var(--ah-screen); color: var(--ah-text); outline: 2px solid var(--ah-text); outline-offset: 2px;
-}
-#homeView .menu > button + button { margin-top:.4em; }
+/* Text-mode selection: inverse only the selected command's characters, not the hit target. */
+#homeView .menu button, #homeView .featured-program a, .panel button.back-home { background:transparent;color:var(--ah-text);padding-inline:0;text-shadow:none; }
+#homeView .menu :is(button,a):focus:not(:focus-visible) { background:transparent;color:var(--ah-text); }
+#homeView .menu button:is(:hover,:focus-visible,:active), #homeView .featured-program a:is(:hover,:focus-visible,:active), .panel button.back-home:is(:hover,:focus-visible,:active) { background:transparent;color:var(--ah-text);outline:none; }
+#homeView .menu button:is(:hover,:focus-visible,:active) .command-text, #homeView .featured-program a:is(:hover,:focus-visible,:active) .command-text, .panel button.back-home:is(:hover,:focus-visible,:active) .command-text { background:var(--ah-text);color:var(--ah-screen); }
+#homeView .home-menu-block { padding-bottom:1.35em; margin-bottom:1.35em; border-bottom:1px solid var(--ah-rule); }
+#homeView .featured-art img { filter:url(#commute-phosphor); }
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="commute-phosphor" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.039216 0.654902"/><feFuncG type="table" tableValues="0.082353 1"/><feFuncB type="table" tableValues="0.043137 0.529412"/></feComponentTransfer></filter></defs></svg>
 <div class="viewport">
   <div class="apple-screen" role="application" aria-label="Albion House Apple IIe interface">
     <div class="terminal" id="terminal">
@@ -556,6 +555,22 @@ a:focus {
           <div>FOUND IN A BASEMENT. STILL RUNNING.</div>
         </div>
 
+        <div class="home-menu-block">
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="menu" aria-label="Main menu">
+          <button type="button" data-command="a"><span class="command-text">A - ABOUT</span></button>
+          <button type="button" data-command="c"><span class="command-text">C - CONTACT</span></button>
+          <button type="button" data-command="b"><span class="command-text">B - BLOG</span></button>
+          <button type="button" data-command="l"><span class="command-text">L - LABS</span></button>
+        </nav>
+
+        <div class="help-line" id="home-help">(FOR HELP, ENTER "?")</div>
+        <div class="prompt-line">SELECT AN OPTION OR TYPE A COMMAND</div>
+        <div class="input-line" id="inputLine">]<input id="commandInput" type="text" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="Command input" aria-describedby="home-help" /><span class="cursor" aria-hidden="true"></span></div>
+        <div id="message" class="message"></div>
+        </div>
+
         <section class="featured-program" aria-labelledby="featured-title">
           <div class="featured-art" role="img" aria-label="Green-screen pixel art of a cyclist under a streetlamp on a snowy neighborhood street.">
             <img src="/assets/winter-commute-feature.webp" width="800" height="569" alt="">
@@ -564,7 +579,7 @@ a:focus {
             <h1 id="featured-title">WINTER COMMUTE</h1>
             <p class="beta">[ BETA ]</p>
             <p>WHAT TO WEAR ON YOUR NEXT WINTER RIDE.</p>
-            <a href="https://winter-commute.matadorian-gray.chatgpt.site">W - RUN WINTER COMMUTE</a>
+            <a href="https://winter-commute.matadorian-gray.chatgpt.site"><span class="command-text">W - RUN WINTER COMMUTE</span></a>
           </div>
         </section>
 
@@ -573,27 +588,15 @@ a:focus {
           <div>
             <h2 id="venorn-title">VENORN</h2>
             <p>A CHILL DECORATION GAME.</p>
-            <a href="https://albion-house.github.io/venorn/">V - RUN VENORN</a>
+            <a href="https://albion-house.github.io/venorn/"><span class="command-text">V - RUN VENORN</span></a>
           </div>
         </section>
 
-        <div class="menu-title">MAIN MENU</div>
 
-        <nav class="menu" aria-label="Main menu">
-          <button type="button" data-command="a">A - ABOUT</button>
-          <button type="button" data-command="c">C - CONTACT</button>
-          <button type="button" data-command="b">B - BLOG</button>
-          <button type="button" data-command="l">L - LABS</button>
-        </nav>
-
-        <div class="help-line" id="home-help">(FOR HELP, ENTER "?")</div>
-        <div class="prompt-line">SELECT AN OPTION OR TYPE A COMMAND</div>
-        <div class="input-line" id="inputLine">]<input id="commandInput" type="text" autocomplete="off" autocapitalize="characters" inputmode="text" aria-label="Command input" aria-describedby="home-help" /><span class="cursor" aria-hidden="true"></span></div>
-        <div id="message" class="message"></div>
       </section>
 
       <section id="aboutView" class="panel hidden" tabindex="-1">
-        <button class="back-home back-top" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
+        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
         <div class="line sys">READ ABOUT FILE.</div>
         <div class="spacer"></div>
         <div class="line center">ABOUT ALBION HOUSE</div>
@@ -609,11 +612,11 @@ a:focus {
 
         <p class="copy">Albion House is named after the place where it started. We are still making games.</p>
 
-        <button class="back-home" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
+        <button class="back-home" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
       </section>
 
       <section id="contactView" class="panel hidden" tabindex="-1">
-        <button class="back-home back-top" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
+        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
         <div class="line sys">READ CONTACT FILE.</div>
         <div class="spacer"></div>
         <div class="line center">CONTACT ALBION HOUSE</div>
@@ -628,11 +631,11 @@ a:focus {
         <div class="line">THE OPERATOR WILL RESPOND WHEN THE</div>
         <div class="line">TERMINAL IS NEXT CHECKED.</div>
         <div class="spacer"></div>
-        <button class="back-home" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
+        <button class="back-home" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
       </section>
 
       <section id="helpView" class="panel hidden" tabindex="-1">
-        <button class="back-home back-top" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
+        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
         <div class="line sys">READ HELP FILE.</div>
         <div class="spacer"></div>
         <div class="line center">HELP</div>
@@ -653,7 +656,7 @@ a:focus {
         <div class="line indent">KILLBOX PROGRAM: ALPHA</div>
         <div class="line indent">TERMINAL: STILL RUNNING</div>
         <div class="spacer"></div>
-        <button class="back-home" type="button" data-command="home">&lt; BACK TO MAIN MENU</button>
+        <button class="back-home" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
       </section>
 
       <section id="runView" class="panel hidden" tabindex="-1">
