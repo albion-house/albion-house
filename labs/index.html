@@ -63,17 +63,26 @@ header { border-bottom-color: var(--ah-rule); }
 </style>
 <link rel="stylesheet" href="/assets/ui/catalog.css?v=1">
 <style>
-/* Programme illustrations are the visual anchor, not tiny decoration. */
-main.catalog-screen .entry { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
+/* Mirror Home's illustrated programme list. Keep the secondary-page header. */
+main.catalog-screen .entry {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  gap:1.25rem; padding:1.2rem 0; align-items:center;
+}
+main.catalog-screen .catalog-copy { display:block; grid-column:2; grid-row:1; min-width:0; }
+main.catalog-screen .entry img { grid-column:1; grid-row:1; width:100%; height:auto; }
+main.catalog-screen .entry h2 {
+  font:400 clamp(19px,5vw,27px)/1.35 var(--ah-bitmap); margin:0 0 .4em; text-transform:uppercase;
+}
+main.catalog-screen .entry h2 span { text-decoration:none; }
+main.catalog-screen .entry p { font:400 1rem/1.6 "Courier New",Courier,monospace; margin:.25em 0; }
+main.catalog-screen .entry .command {
+  font:400 clamp(15px,4vw,18px)/1.4 var(--ah-bitmap); min-height:44px; display:inline-flex; align-items:center; text-decoration:none;
+}
 main.catalog-screen #killbox img { clip-path:inset(10%); transform:scale(1.25); }
 @media(max-width:640px) {
-  main.catalog-screen { padding-inline:clamp(12px,3.4vw,18px); }
-  main.catalog-screen .entry { grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); column-gap:.5rem; row-gap:.25rem; align-items:center; }
-  main.catalog-screen .catalog-copy { display:contents; }
-  main.catalog-screen .entry h2 { grid-column:1/-1; grid-row:1; margin-bottom:.3em; }
-  main.catalog-screen .entry p { grid-column:1; grid-row:2; margin:0; }
-  main.catalog-screen .entry .command { grid-column:1; grid-row:3; align-self:start; }
-  main.catalog-screen .entry img { grid-column:2; grid-row:2/4; width:100%; height:auto; }
+  main.catalog-screen .entry { grid-template-columns:minmax(0,1fr); gap:.6rem; }
+  main.catalog-screen .catalog-copy { grid-column:1; grid-row:2; }
+  main.catalog-screen .entry img { grid-column:1; grid-row:1; width:100%; }
 }
 </style>
 </head>
