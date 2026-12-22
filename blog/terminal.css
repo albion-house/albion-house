@@ -1,10 +1,10 @@
 @import url("/assets/ui/terminal.css");
 :root {
   color-scheme: dark;
-  --screen: #001207;
-  --phosphor: #d8ffe4;
-  --soft: #bfffd0;
-  --dim: #7fca95;
+  --screen: var(--ah-screen);
+  --phosphor: var(--ah-text);
+  --soft: var(--ah-copy);
+  --dim: var(--ah-soft);
 }
 * { box-sizing: border-box; }
 html { background: #020503; }

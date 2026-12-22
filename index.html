@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="/assets/ui/terminal.css">
 <style>
 :root {
-  --screen-bg: #001207;
+  --screen-bg: var(--ah-screen);
   --screen-edge: #000503;
-  --phosphor: #d8ffe4;
-  --phosphor-soft: #bfffd0;
-  --phosphor-dim: #7fca95;
+  --phosphor: var(--ah-text);
+  --phosphor-soft: var(--ah-copy);
+  --phosphor-dim: var(--ah-soft);
   --phosphor-shadow: rgba(190, 255, 210, .18);
   --cell-font: clamp(12px, min(2.08vw, 2.78vh), 22px);
 }
@@ -376,7 +376,7 @@ a:focus {
   aspect-ratio: auto;
   overflow: visible;
   background: var(--screen-bg);
-  border: 2px solid #3d6548;
+  border: 2px solid var(--ah-frame);
   box-shadow: none;
 }
 .apple-screen:has(#homeView:not(.hidden))::before,
@@ -401,10 +401,10 @@ a:focus {
   width: 100%;
   margin: 0 0 clamp(18px, 4.3vw, 28px);
   padding: clamp(11px, 2.75vw, 16px) .45em clamp(10px, 3vw, 15px);
-  border: 2px solid #6eb080;
+  border: 2px solid var(--ah-rule);
   outline: 0;
   box-shadow: none;
-  color: #a9d9b6;
+  color: var(--ah-soft);
   line-height: 1.6;
 }
 #homeView .title-box .title {
@@ -415,7 +415,7 @@ a:focus {
 }
 #homeView .menu-title {
   margin: 0 0 clamp(10px, 2.8vw, 20px) 1em;
-  color: #a9d9b6;
+  color: var(--ah-soft);
 }
 #homeView .menu {
   margin-left: 1em;
@@ -444,7 +444,7 @@ a:focus {
 #homeView .message { margin-left: 1em; }
 #homeView .prompt-line {
   margin-top: clamp(16px, 4vw, 28px);
-  color: #a9d9b6;
+  color: var(--ah-soft);
   white-space: normal;
 }
 #homeView .input-line { margin-top: .62em; }
@@ -512,7 +512,7 @@ a:focus {
 /* Featured program: preserve the command interface below the artwork. */
 .apple-screen:has(#homeView:not(.hidden)) { width:min(100%, 920px); }
 #homeView .featured-program { display:grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap:clamp(16px,3vw,32px); align-items:center; padding:0 0 1.35em; margin:0 0 1.35em; border-bottom:1px solid var(--ah-rule); }
-.featured-art { aspect-ratio: 838 / 438; position:relative; overflow:hidden; background:#001207; }
+.featured-art { aspect-ratio: 838 / 438; position:relative; overflow:hidden; background:var(--ah-screen); }
 .featured-art img { position:absolute; width:177.57%; height:auto; max-width:none; left:-3.34%; top:-51.14%; display:block; }
 .featured-program h1 { font:inherit; font-size:var(--home-large); line-height:1.25; color:var(--phosphor); margin:0 0 .35em; }
 .featured-program p { color:var(--phosphor-soft); margin:.5em 0; text-wrap:pretty; }
@@ -520,7 +520,7 @@ a:focus {
 .venorn-program img { display:block; width:100%; height:auto; image-rendering:pixelated; }
 @media(max-width:640px){#homeView .featured-program.venorn-program {grid-template-columns:minmax(0,1fr);}}
 .venorn-program h2 { font:inherit; margin:0; color:var(--phosphor); line-height:1.25; }
-.featured-program .beta { color:#a9d9b6; }
+.featured-program .beta { color:var(--ah-soft); }
 .featured-program a { display:inline-block; padding:.45em 0; line-height:1.5; text-decoration:none; }
 .featured-program a:link, .featured-program a:visited { color:var(--phosphor); }
 .featured-program a:hover, .featured-program a:focus-visible { color:var(--screen-bg); background:var(--phosphor); }
