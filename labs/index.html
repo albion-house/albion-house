@@ -59,9 +59,11 @@ header { border-bottom-color: var(--ah-rule); }
 .entry:is(:hover,:focus-visible,:active) .command,.back:is(:hover,:focus-visible,:active) { color:var(--ah-text);background:transparent;outline:none; }
 .entry:is(:hover,:focus-visible,:active) .command-text,.back:is(:hover,:focus-visible,:active) .command-text {color:var(--ah-screen);background:var(--ah-text);}
 .entry:focus-visible .command::before { content:none; }
+.entry img { filter:url(#site-phosphor); }
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="site-phosphor" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.039216 0.431373"/><feFuncG type="table" tableValues="0.082353 0.949020"/><feFuncB type="table" tableValues="0.043137 0.627451"/></feComponentTransfer></filter></defs></svg>
 <main>
 <nav aria-label="Back to main menu"><a class="back back-home" href="/"><span class="command-text">&lt; BACK TO MAIN MENU</span></a></nav>
 <header><h1>ALBION HOUSE LABS</h1><p>SIDE PROJECTS AND ODD LITTLE TOOLS.</p></header>

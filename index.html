@@ -540,24 +540,24 @@ a:focus {
 #homeView .menu button:is(:hover,:focus-visible,:active), #homeView .featured-program a:is(:hover,:focus-visible,:active), .panel button.back-home:is(:hover,:focus-visible,:active) { background:transparent;color:var(--ah-text);outline:none; }
 #homeView .menu button:is(:hover,:focus-visible,:active) .command-text, #homeView .featured-program a:is(:hover,:focus-visible,:active) .command-text, .panel button.back-home:is(:hover,:focus-visible,:active) .command-text { background:var(--ah-text);color:var(--ah-screen); }
 #homeView .home-menu-block { padding-bottom:1.35em; margin-bottom:1.35em; border-bottom:1px solid var(--ah-rule); }
-#homeView .featured-art img { filter:url(#commute-phosphor); }
-/* Compact terminal main menu: keep touch targets, remove blank vertical space. */
+#homeView .featured-art img, #homeView .venorn-program img { filter:url(#site-phosphor); }
+/* IIe catalogue spacing: consecutive options, no modern 44px row gaps. */
 #homeView .title-box { margin-bottom:.7em; }
 #homeView .menu-title { margin:0 0 .1em 1em; }
 #homeView .menu { gap:0 .9em; margin-left:1em; }
 #homeView .menu > button + button { margin-top:0; }
-#homeView .menu button { min-height:2em; }
+#homeView .menu button { min-height:0; padding-block:0; line-height:1.3; }
 #homeView .prompt-line { margin-top:.15em; }
 #homeView .input-line { margin-top:.2em; }
 #homeView .home-menu-block { padding-bottom:.5em; margin-bottom:.65em; }
 @media(max-width:620px) {
   #homeView .menu { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .4em; }
-  #homeView .menu button { min-height:44px; width:100%; }
+  #homeView .menu button { min-height:24px; width:100%; padding-block:0; align-content:center; }
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="commute-phosphor" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.039216 0.654902"/><feFuncG type="table" tableValues="0.082353 1"/><feFuncB type="table" tableValues="0.043137 0.529412"/></feComponentTransfer></filter></defs></svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="site-phosphor" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.039216 0.431373"/><feFuncG type="table" tableValues="0.082353 0.949020"/><feFuncB type="table" tableValues="0.043137 0.627451"/></feComponentTransfer></filter></defs></svg>
 <div class="viewport">
   <div class="apple-screen" role="application" aria-label="Albion House Apple IIe interface">
     <div class="terminal" id="terminal">
