@@ -62,6 +62,20 @@ header { border-bottom-color: var(--ah-rule); }
 .entry img { filter:url(#site-phosphor); }
 </style>
 <link rel="stylesheet" href="/assets/ui/catalog.css?v=1">
+<style>
+/* Programme illustrations are the visual anchor, not tiny decoration. */
+main.catalog-screen .entry { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
+main.catalog-screen #killbox img { clip-path:inset(10%); transform:scale(1.25); }
+@media(max-width:640px) {
+  main.catalog-screen { padding-inline:clamp(12px,3.4vw,18px); }
+  main.catalog-screen .entry { grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); column-gap:.5rem; row-gap:.25rem; align-items:center; }
+  main.catalog-screen .catalog-copy { display:contents; }
+  main.catalog-screen .entry h2 { grid-column:1/-1; grid-row:1; margin-bottom:.3em; }
+  main.catalog-screen .entry p { grid-column:1; grid-row:2; margin:0; }
+  main.catalog-screen .entry .command { grid-column:1; grid-row:3; align-self:start; }
+  main.catalog-screen .entry img { grid-column:2; grid-row:2/4; width:100%; height:auto; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="site-phosphor" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.039216 0.431373"/><feFuncG type="table" tableValues="0.082353 0.949020"/><feFuncB type="table" tableValues="0.043137 0.627451"/></feComponentTransfer></filter></defs></svg>
