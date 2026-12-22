@@ -1,0 +1,94 @@
+/* Albion House secondary screens: AppleWorks file-card heading and single phosphor. */
+:root {
+  --ah-catalog-width: 52rem;
+  --ah-catalog-padding: clamp(1.1rem, 4.5vw, 3.25rem);
+  --ah-catalog-margin: clamp(.75rem, 4vw, 2.5rem);
+  --ah-catalog-body: 400 1rem/1.65 "Courier New", Courier, monospace;
+}
+main.screen, main.catalog-screen, .apple-screen:has(.terminal.view-panel) {
+  width: min(calc(100% - 1rem), var(--ah-catalog-width));
+  max-width: none;
+  margin: var(--ah-catalog-margin) auto;
+  border: 2px solid var(--ah-text);
+  background: var(--ah-screen);
+}
+main.screen, main.catalog-screen { padding: var(--ah-catalog-padding); }
+main.catalog-screen { font: var(--ah-catalog-body); color: var(--ah-text); }
+.viewport:has(.terminal.view-panel) { display:block; padding:0; min-height:100dvh; }
+.apple-screen:has(.terminal.view-panel) .terminal.view-panel {
+  padding:var(--ah-catalog-padding); font:var(--ah-catalog-body);
+  text-transform:none;
+}
+.catalog-title {
+  position:relative;
+  border:5px double var(--ah-text);
+  padding:1.05rem .6rem .6rem;
+  margin:1.4rem 0 1.25rem;
+  text-align:center;
+}
+.catalog-title .catalog-label {
+  position:absolute; left:50%; top:0;
+  transform:translate(-50%,-58%);
+  color:var(--ah-text); background:var(--ah-screen);
+  border:1px solid var(--ah-text); padding:.05em .5em;
+  font:400 clamp(11px,3vw,15px)/1.45 var(--ah-bitmap);
+  white-space:nowrap; text-transform:uppercase;
+}
+.catalog-title h1 {
+  margin:0; font:400 clamp(17px,4.6vw,28px)/1.3 var(--ah-bitmap);
+  text-transform:uppercase; text-wrap:balance; overflow-wrap:anywhere;
+  color:var(--ah-text);
+}
+main.catalog-screen header { padding:0; text-align:left; border:0; }
+main.catalog-screen header p { margin: 0 0 1.1em; }
+main.screen nav.terminal, main.catalog-screen nav, .panel .back-top {
+  margin:0 0 1.35rem; 
+}
+main.screen .back-home, main.catalog-screen .back-home, .panel .back-home {
+  color:var(--ah-text); background:transparent;
+  font:400 clamp(14px,3.6vw,16px)/1.35 var(--ah-bitmap);
+  min-height:44px; display:inline-flex; align-items:center;
+  border:0; border-radius:0; padding:0; text-transform:uppercase;
+  text-decoration:none; text-shadow:none;
+}
+main.screen .back-home:is(:hover,:focus-visible,:active),
+main.catalog-screen .back-home:is(:hover,:focus-visible,:active),
+.panel .back-home:is(:hover,:focus-visible,:active) {
+  outline:none; background:transparent; color:var(--ah-text);
+}
+main.screen .back-home:is(:hover,:focus-visible,:active) .command-text,
+main.catalog-screen .back-home:is(:hover,:focus-visible,:active) .command-text,
+.panel .back-home:is(:hover,:focus-visible,:active) .command-text {
+  color:var(--ah-screen);background:var(--ah-text);
+}
+.panel .copy { font:var(--ah-catalog-body); width:100%; max-width:65ch; margin:0 0 1.25rem; text-transform:none; }
+.panel .copy a { display:inline; font:inherit; text-decoration:underline; overflow-wrap:anywhere; white-space:normal; }
+.panel .catalog-title + .copy { margin-top:1.25rem; }
+.panel .back-home:not(.back-top) { display:flex; margin-top:1.5rem; }
+main.catalog-screen .directory-label {
+  margin:0; padding:.2em 0 .45em;
+  border-bottom:1px solid var(--ah-text);
+  font:400 clamp(14px,3.7vw,18px)/1.3 var(--ah-bitmap);
+}
+main.catalog-screen .catalog { display:block; margin:0; padding:0; }
+main.catalog-screen .catalog > li { border-bottom:1px solid var(--ah-text); }
+main.catalog-screen .entry {
+  box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+  gap:clamp(.5rem,3vw,1.5rem); padding:clamp(.8rem,3vw,1.35rem) 0;
+  align-items:center; text-decoration:none;
+}
+main.catalog-screen .catalog-copy { min-width:0; }
+main.catalog-screen .entry h2 {
+  font:400 clamp(15px,3.9vw,21px)/1.35 var(--ah-bitmap);
+  margin:0 0 .4em; text-transform:uppercase; overflow-wrap:anywhere; text-wrap:pretty;
+}
+main.catalog-screen .entry h2 span { text-decoration:underline; text-underline-offset:.17em; }
+main.catalog-screen .entry p { font:var(--ah-catalog-body); margin:0 0 .35em; }
+main.catalog-screen .entry img { width:100%; height:auto; display:block; image-rendering:pixelated; }
+main.catalog-screen .entry .command {
+  display:inline-flex; align-items:center; min-height:44px;padding:0;
+  font:400 clamp(15px,3.9vw,18px)/1.4 var(--ah-bitmap);
+}
+main.catalog-screen footer { margin-top:1.25rem; }
+@media(min-width:641px) { main.catalog-screen .entry {grid-template-columns:minmax(0,1fr) minmax(0,.7fr);} }
+@media(max-width:350px) { main.catalog-screen .entry {grid-template-columns:minmax(0,1fr) minmax(0,.75fr);} main.catalog-screen .entry h2 {font-size:14px;} .catalog-title h1 {font-size:16px;} }
