@@ -573,7 +573,7 @@ a:focus {
 #homeView .home-menu-block {
   padding:.35rem 0; margin:0 0 1.25rem; border-top:1px solid var(--ah-text); border-bottom:1px solid var(--ah-text);
 }
-#homeView .menu { margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.15rem .5rem; font-size:clamp(17px,4.7vw,22px); }
+#homeView .menu { margin:0; display:grid; grid-template-columns:repeat(4,max-content); justify-content:space-between; gap:.15rem .5rem; font-size:clamp(17px,4.7vw,22px); }
 #homeView .menu button { min-height:44px; width:100%; padding:.15em 0; white-space:nowrap; align-content:center; }
 #homeView .menu .command-text, #homeView .featured-program :is(h1,h2,a) { text-decoration:none; }
 #homeView .featured-program, #homeView .featured-program.venorn-program { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:1.25rem; padding:0 0 1.2rem; margin:0 0 1.2rem; }
@@ -584,8 +584,10 @@ a:focus {
 #homeView .home-command { margin-top:.25rem; }
 #homeView .home-command .prompt-line { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
 #homeView .home-command .input-line,#homeView .home-command .message { margin-left:0; }
-@media(max-width:640px) {
+@media(max-width:839px) {
   #homeView .menu { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 .4em; }
+}
+@media(max-width:640px) {
   #homeView .featured-program, #homeView .featured-program.venorn-program { grid-template-columns:minmax(0,1fr); gap:.6rem; }
   #homeView .featured-art, #homeView .venorn-program img { width:100%; }
 }
