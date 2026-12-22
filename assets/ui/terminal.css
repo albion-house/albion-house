@@ -7,11 +7,11 @@
   font-display: swap;
 }
 :root {
-  --ah-screen: #001207;
-  --ah-frame: #3d6548;
-  --ah-rule: #6eb080;
-  --ah-text: #d8ffe4;
-  --ah-copy: #bfffd0;
-  --ah-soft: #a9d9b6;
+  --ah-screen: #0a150b;
+  --ah-frame: #427047;
+  --ah-rule: #427047;
+  --ah-text: #a7ff87;
+  --ah-copy: #d3ffc1;
+  --ah-soft: #9ec295;
   --ah-bitmap: "Albion Bitmap", "Courier New", Courier, monospace;
 }
