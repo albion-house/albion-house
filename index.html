@@ -610,7 +610,7 @@ a:focus {
       </section>
 
       <section id="aboutView" class="panel hidden" tabindex="-1">
-        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
+        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">ESC - MAIN MENU</span></button>
         <div class="line sys">READ ABOUT FILE.</div>
         <div class="spacer"></div>
         <div class="line center">ABOUT ALBION HOUSE</div>
@@ -626,11 +626,11 @@ a:focus {
 
         <p class="copy">Albion House is named after the place where it started. We are still making games.</p>
 
-        <button class="back-home" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
+        <button class="back-home" type="button" data-command="home"><span class="command-text">ESC - MAIN MENU</span></button>
       </section>
 
       <section id="contactView" class="panel hidden" tabindex="-1">
-        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
+        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">ESC - MAIN MENU</span></button>
         <div class="line sys">READ CONTACT FILE.</div>
         <div class="spacer"></div>
         <div class="line center">CONTACT ALBION HOUSE</div>
@@ -645,11 +645,11 @@ a:focus {
         <div class="line">THE OPERATOR WILL RESPOND WHEN THE</div>
         <div class="line">TERMINAL IS NEXT CHECKED.</div>
         <div class="spacer"></div>
-        <button class="back-home" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
+        <button class="back-home" type="button" data-command="home"><span class="command-text">ESC - MAIN MENU</span></button>
       </section>
 
       <section id="helpView" class="panel hidden" tabindex="-1">
-        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
+        <button class="back-home back-top" type="button" data-command="home"><span class="command-text">ESC - MAIN MENU</span></button>
         <div class="line sys">READ HELP FILE.</div>
         <div class="spacer"></div>
         <div class="line center">HELP</div>
@@ -670,7 +670,7 @@ a:focus {
         <div class="line indent">KILLBOX PROGRAM: ALPHA</div>
         <div class="line indent">TERMINAL: STILL RUNNING</div>
         <div class="spacer"></div>
-        <button class="back-home" type="button" data-command="home"><span class="command-text">&lt; BACK TO MAIN MENU</span></button>
+        <button class="back-home" type="button" data-command="home"><span class="command-text">ESC - MAIN MENU</span></button>
       </section>
 
       <section id="runView" class="panel hidden" tabindex="-1">
@@ -849,7 +849,7 @@ document.addEventListener("keydown", event => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
 
   if (event.key === "Enter") {
-    if (event.target.closest?.("a[href]")) return;
+    if (event.target.closest?.("a[href], button")) return;
     event.preventDefault();
     handleCommand();
     return;
