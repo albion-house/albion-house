@@ -516,8 +516,9 @@ a:focus {
 .featured-art img { position:absolute; width:177.57%; height:auto; max-width:none; left:-3.34%; top:-51.14%; display:block; }
 .featured-program h1 { font:inherit; font-size:var(--home-large); line-height:1.25; color:var(--phosphor); margin:0 0 .35em; }
 .featured-program p { color:var(--phosphor-soft); margin:.5em 0; text-wrap:pretty; }
-#homeView .featured-program.venorn-program { grid-template-columns: clamp(72px, 15vw, 112px) minmax(0,1fr); gap: 16px; }
-.venorn-program img { display:block; width:100%; height:auto; }
+#homeView .featured-program.venorn-program { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+.venorn-program img { display:block; width:100%; height:auto; image-rendering:pixelated; }
+@media(max-width:640px){#homeView .featured-program.venorn-program {grid-template-columns:minmax(0,1fr);}}
 .venorn-program h2 { font:inherit; margin:0; color:var(--phosphor); line-height:1.25; }
 .featured-program .beta { color:#a9d9b6; }
 .featured-program a { display:inline-block; padding:.45em 0; line-height:1.5; text-decoration:none; }
