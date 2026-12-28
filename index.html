@@ -719,6 +719,7 @@ const message = document.getElementById("message");
 const KILLBOX_URL = "https://albion-house.github.io/killbox/";
 const views = [homeView, aboutView, contactView, helpView, runView];
 let activeView = "home";
+let runTimer = null;
 
 function getCommand() {
   return commandInput.value.trim().toLowerCase().replace(/\s+/g, " ");
@@ -740,6 +741,9 @@ function focusInput() {
 }
 
 function show(view, name) {
+  // A queued game launch belongs to the loading screen, not the next view.
+  if (runTimer !== null) clearTimeout(runTimer);
+  runTimer = null;
   views.forEach(item => item.classList.add("hidden"));
   view.classList.remove("hidden");
   activeView = name;
@@ -764,8 +768,9 @@ function returnHome() {
 
 function runKillbox() {
   show(runView, "run");
-  setTimeout(() => {
-    window.location.href = KILLBOX_URL;
+  runTimer = setTimeout(() => {
+    runTimer = null;
+    if (activeView === "run") window.location.href = KILLBOX_URL;
   }, 520);
 }
 
@@ -850,6 +855,8 @@ commandInput.addEventListener("input", () => {
 });
 
 commandInput.addEventListener("keydown", event => {
+  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.repeat && (event.key === "Enter" || event.key === "Escape")) return;
   if (event.key === "Enter") {
     event.preventDefault();
     handleCommand();
@@ -868,7 +875,8 @@ inputLine.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.target === commandInput) return;
+  if (event.target === commandInput || event.defaultPrevented || event.isComposing) return;
+  if (event.repeat && (event.key === "Enter" || event.key === "Escape")) return;
   if (event.ctrlKey || event.metaKey || event.altKey) return;
 
   if (event.key === "Enter") {
