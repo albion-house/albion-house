@@ -360,3 +360,66 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .track.music:hover{background:#f5c28c;border-color:var(--blue)}
 .track.music.is-playing{background:#f0ab6e;border:2px solid var(--blue)}
 .track.music:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* Original photographic walnut console face, with real HTML controls on its fascia. */
+.player{background:#3f2419;border-bottom:2px solid #291b14;padding:5px 9px 6px}
+.player-inner{max-width:680px;padding:0;margin:auto;--tuning-position:0%}
+.receiver{position:relative;aspect-ratio:4.65;min-height:114px;isolation:isolate;background:#66503b url("assets/hifi-receiver.jpg") center/100% 100% no-repeat;box-shadow:0 2px 6px #170b06b3;border-radius:3px}
+.receiver-dial-shadow{position:absolute;left:9.6%;right:9.6%;top:20%;height:30%;background:#130c08b5;pointer-events:none;transition:background .2s ease}
+.player.power-on .receiver-dial-shadow{background:#100a0610}
+.player.power-suspended .receiver-dial-shadow{background:#130c0866}
+.receiver-display{position:absolute;left:12%;right:12%;top:22.5%;height:25%;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;color:#ffe3a4;text-shadow:0 1px 3px #1c0a00,0 0 5px #542200;font-family:DM,sans-serif}
+.receiver-display .playing-meta{display:none;margin:0;min-width:0;flex:1}
+.player.power-on .receiver-display .playing-meta,.player.power-suspended .receiver-display .playing-meta,body[data-route=listening] .receiver-display .playing-meta{display:block}
+.receiver-display .playing-meta strong{font-size:clamp(.9rem,2.2vw,1.1rem);font-weight:700;color:#fff1cb;line-height:1.05;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+.receiver-display .playing-meta small{font-size:.66rem;color:#f9cf83;line-height:1.1;margin-top:2px;display:none}
+#music-state{font-size:.63rem;font-weight:700;letter-spacing:.07em;white-space:nowrap;color:#d6a456;margin-left:auto;padding-top:1px}
+.player.power-on #music-state{color:#ffe09b;text-shadow:0 0 6px #f27c16}
+.receiver .hifi-face{position:absolute;left:5%;right:5%;top:53%;height:34%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.receiver .hifi-power{max-width:100%}
+.receiver #hifi-toggle{font-family:DM,sans-serif;font-size:clamp(.86rem,2.2vw,1.03rem);font-weight:700;gap:8px;min-height:44px;color:#261e15;text-shadow:0 1px 1px #fff9;padding:0 6px 0 0;white-space:nowrap}
+.receiver #hifi-toggle:focus-visible,.playback-details :focus-visible{outline:3px solid #ffe19c;outline-offset:2px;box-shadow:0 0 0 5px #34241a}
+.receiver .switch-plate{position:relative;width:38px;height:38px;border:1px solid #3a3029;border-radius:2px;background:linear-gradient(0deg,#4a4239 0%,#938b7b 6%,#c7c5bd 9%,#f2ece0 48%,#747067 64%,#c9c4b6 80%,#f9f4e7 93%);box-shadow:1px 2px 3px #302217ab;display:grid;place-items:center;padding:3px;flex:none}
+.receiver .switch-lever{width:24px;height:24px;border:1px solid #272824;border-radius:50%;background:conic-gradient(from 40deg,#aaa79e,#f7f4e8,#747671,#f1eee5,#a19e92,#f5f1e7,#77766f,#bdbbb0);box-shadow:inset 0 0 0 2px #a19a85,1px 2px 3px #352c2399;display:block;position:relative;transform:none}
+.receiver .switch-lever:after{content:"";position:absolute;width:2px;height:10px;background:#3d3124;border-radius:1px;left:10px;top:1px;transform-origin:50% 11px;transform:rotate(-36deg)}
+.receiver #hifi-toggle[aria-checked=true] .switch-lever{background:conic-gradient(from 40deg,#aaa79e,#f7f4e8,#747671,#f1eee5,#a19e92,#f5f1e7,#77766f,#bdbbb0);transform:none;box-shadow:inset 0 0 0 2px #a19a85,0 1px 2px #352c2377}
+.receiver #hifi-toggle[aria-checked=true] .switch-lever:after{transform:rotate(36deg)}
+.receiver .switch-plate .pilot{position:absolute;right:-5px;top:1px;width:8px;height:8px;border:1px solid #35251a;background:#4d3522;box-shadow:inset 0 1px 2px #2b1b18}
+.player.power-on .receiver .pilot{background:#ffd177;box-shadow:0 0 7px 2px #ffb62e}
+.player.power-suspended .receiver .pilot{background:#ac7339;box-shadow:0 0 3px #c16d2f}
+.receiver-badge{font:700 .62rem/1 DM,sans-serif;color:#4f4030;letter-spacing:.07em;white-space:nowrap;text-shadow:0 1px 0 #fff8}
+.playback-details{color:#231b13;background:linear-gradient(95deg,#a68f72,#d8c9ae 32%,#e8dac7 55%,#ab9476);margin:3px 5px 0;border:2px solid #91806b;border-radius:2px}
+.playback-details summary{font:700 .8rem/1.2 DM,sans-serif;color:#292018;min-height:32px;padding:8px 12px}
+.playback-inner{padding:0 10px 9px;max-width:none}
+.track-controls{display:flex;align-items:center;gap:12px}
+.track-controls button{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 .72rem/1.15 DM,sans-serif;padding:1px 4px;color:#211b16;min-width:51px}
+.receiver-knob{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid #59534a;background:conic-gradient(from 40deg,#afaaa1,#f5f1e5,#827e75,#f2eadf,#a39f95,#f0ecdf,#8c877e,#b6b2a7);box-shadow:1px 2px 4px #3e33267f,inset 0 0 0 3px #bcb6a9;color:#261d18;font-size:.72rem}
+.volume-control{flex:1;min-width:0;font-size:.75rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.volume-control input,#song-seek{accent-color:#5d3920;min-width:0;width:100%;cursor:pointer;height:32px}
+.player-progress{color:#2c2017;margin:0;gap:10px}
+.player-progress #song-clock{font:700 .75rem DM,sans-serif;white-space:nowrap}
+.player audio{display:none}
+.player-status{color:#fff0d5;margin:5px 8px}
+.player.power-on{box-shadow:0 4px 10px #25150baa}
+@media(max-width:720px){
+ .player{padding:4px 9px 5px}
+ .player-inner{padding:0;max-width:500px}
+ .receiver{aspect-ratio:3.15;min-height:111px}
+ .receiver .hifi-face{top:52%;height:35%;min-height:42px}
+ .receiver #hifi-toggle{font-size:.85rem;min-height:44px}
+ .receiver .switch-plate{width:34px;height:34px}
+ .receiver .switch-lever{width:22px;height:22px}
+ .receiver .switch-lever:after{left:9px;top:0}
+ .receiver-badge{font-size:.57rem;letter-spacing:.025em}
+ .receiver-display .playing-meta strong{font-size:.86rem;line-height:1.1;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+ #music-state{font-size:.52rem;letter-spacing:.04em}
+ .volume-control{gap:5px}
+ .hero{margin-top:12px}
+}
+@media(max-width:720px) and (max-height:740px){
+ .hero-img img{height:clamp(175px,34svh,240px)}
+ .hero-copy{padding-top:11px;padding-bottom:15px}
+ .hero h1{font-size:clamp(2.2rem,9.8vw,3rem)}
+}
+@media(max-width:350px){.receiver-badge{display:none}.receiver-display{left:11%;right:11%}#music-state{font-size:.48rem}.receiver #hifi-toggle{font-size:.8rem}}
+.article-title .progress-text{display:block;font-weight:600;font-size:.83rem;line-height:1.4;overflow-wrap:anywhere}
