@@ -99,3 +99,54 @@ assert.equal(man.status,200);const manifest=await man.json();assert.equal(manife
 assert.equal(manifest.start_url,'/');assert.deepEqual(manifest.icons.map(x=>x.sizes),['192x192','512x512']);
 assert.match(html,/apple-touch-icon/);assert.match(html,/prefers-reduced-motion:reduce/);
 console.log('PASS: real favicon, Apple touch icon and correct install manifest sizes');
+
+const roHost=await ok('create',{name:'Seating Host'});
+const seatA=await ok('join',{name:'Seat A'},null,roHost.code);
+const seatB=await ok('join',{name:'Seat B'},null,roHost.code);
+const previous=(await ok('state',undefined,roHost)).players.map(p=>p.id);
+const swapped=[previous[2],previous[0],previous[1]];
+assert.equal((await call('reorder',{order:swapped,previous},seatA)).status,403);
+assert.equal((await call('reorder',{order:swapped,previous},null,roHost.code)).status,401);
+assert.equal((await call('reorder',{order:[previous[1],previous[1],previous[0]],previous},roHost)).status,400);
+assert.equal((await call('reorder',{order:[previous[1],'unknown-player',previous[0]],previous},roHost)).status,400);
+assert.equal((await call('reorder',{order:previous.slice(1),previous},roHost)).status,409);
+const moved=await ok('reorder',{order:swapped,previous},roHost);
+assert.deepEqual(moved.players.map(p=>p.id),swapped);
+assert.equal(moved.host,true);
+assert.equal(moved.me,previous[0]);
+assert.equal((await ok('state',undefined,seatB)).host,false);
+assert.deepEqual((await ok('state',undefined,seatA)).players.map(p=>p.id),swapped);
+assert.equal((await call('reorder',{order:previous,previous},roHost)).status,409);
+assert.equal((await call('start',{},seatB)).status,400);
+const seatNew=await ok('join',{name:'Joined later'},null,roHost.code);
+const finalOrder=[...swapped,seatNew.view.me];
+assert.deepEqual(seatNew.view.players.map(p=>p.id),finalOrder);
+assert.equal((await call('reorder',{order:swapped,previous:swapped},roHost)).status,409);
+const seats=[seatB,roHost,seatA,seatNew];
+await ok('start',{},roHost);
+assert.equal((await call('reorder',{order:[...finalOrder].reverse(),previous:finalOrder},roHost)).status,409);
+for(let round=0;round<4;round++){
+ for(let i=0;i<4;i++){const v=await ok('state',undefined,seats[i]);assert.equal(v.round,round);assert.equal(v.host,seats[i]===roHost);if(round)assert.equal(v.previous.author,seats[(i+3)%4].view.players.find(p=>p.id===seats[(i+3)%4].view.me).name);}
+ await Promise.all(seats.map((p,i)=>ok('submit',round%2?{round,strokes:[{color:'#24232a',size:7,points:[[50,50],[51,51]]}]}:{round,text:'Seat '+i+' round '+round},p)));
+}
+const reveal=(await ok('state',undefined,roHost)).reveal;
+assert.equal(reveal.ownerId,seatB.view.me);
+assert.equal((await call('reveal',{action:'earlier',chain:0,slide:3},seatA)).status,403);
+const first=await ok('reveal',{action:'earlier',chain:0,slide:3},roHost);
+assert.equal(first.reveal.slide,2);assert.equal(first.host,true);
+console.log('PASS: host-only seating reorder, invalid and stale requests, stable host privilege, late join, locked gameplay, exact reordered passing and reveal');
+
+const raceHost=await ok('create',{name:'Race Host'});
+await ok('join',{name:'Race A'},null,raceHost.code);await ok('join',{name:'Race B'},null,raceHost.code);
+const racePrior=(await ok('state',undefined,raceHost)).players.map(p=>p.id);
+const raceResult=await Promise.all([call('reorder',{order:racePrior.slice().reverse(),previous:racePrior},raceHost),call('join',{name:'Race New'},null,raceHost.code)]);
+assert.ok([200,409].includes(raceResult[0].status));assert.equal(raceResult[1].status,200);
+const raceState=await ok('state',undefined,raceHost);assert.equal(raceState.players.length,4);assert.ok(raceState.players.some(p=>p.name==='Race New'));assert.equal(raceState.host,true);
+const otherBefore=raceState.players.map(p=>p.id);
+const concurrent=await Promise.all([call('reorder',{order:[otherBefore[1],otherBefore[0],...otherBefore.slice(2)],previous:otherBefore},raceHost),call('reorder',{order:otherBefore.slice().reverse(),previous:otherBefore},raceHost)]);
+assert.deepEqual(concurrent.map(x=>x.status).sort(),[200,409]);
+console.log('PASS: concurrent joins and stale host-tab reorder never lose players or overwrite a newer seat order');
+assert.match(await (await worker.fetch(new Request('https://example.test/favicon.svg'),{DB})).text(),/fill="#78e56a" d="M9 18/);
+assert.match(script,/details class="roundOption"><summary>Game options<\/summary>/);
+assert.match(script,/seatGrip/);assert.match(script,/aria-label="Move /);
+console.log('PASS: green handset, collapsed round settings, accessible reorder controls');
