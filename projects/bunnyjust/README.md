@@ -10,7 +10,7 @@ python3 build_demo.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Open http://localhost:8000/ in a phone-sized or desktop browser. Use Her Story to read the fictional foreword and chapters; the top name returns home. Open Track controls, start a silent album chapter, then choose a silent story clip to exercise the media controls. Stop that clip to return to the background track, or turn off background music during a clip to cancel the return. The hi-fi title, seek and volume controls apply to music. To run checks:
+Open http://localhost:8000/ in a phone-sized or desktop browser. Use Her Story to read the fictional foreword and chapters; the top name returns home. Open Track controls, start a silent album chapter, then choose a silent story clip to exercise the media controls. Stop that clip to return to the background track, or turn off background music during a clip to cancel the return. The hi-fi title, seek and volume controls apply to music. The full receiver stays in the document flow; scroll beyond it while music is playing to reveal the compact top Pause control. The compact control hides during story clips and after pausing. To run checks:
 
 ```sh
 python3 -m unittest discover -s tests -v

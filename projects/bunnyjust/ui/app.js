@@ -5,6 +5,23 @@ const views=$$('.view'),nav=$$('.site-header nav a'),search=$('#search'),groups=
 let played=false,current='demo-track-1',kind='named',home=true,selectedGroup=null,seekPending=null;
 let activeStory=false,returnToMusic=null,switching=false,fadeOnPlay=false,fadeTimer=0,audioCtx=null,gain=null,level=1;
 const albumSource=audio.getAttribute('src');
+const mini=$('#mini-player'),miniTitle=$('#mini-title'),miniPause=$('#mini-pause');
+let miniVisible=false,miniFrame=0;
+function syncMini(){
+ if(!mini)return;
+ const playing=isBackground()&&!audio.paused;
+ const bottom=player.getBoundingClientRect().bottom;
+ const show=playing&&(miniVisible?bottom<76:bottom<28);
+ if(miniTitle&&miniTitle.textContent!==now.textContent)miniTitle.textContent=now.textContent;
+ if(show===miniVisible)return;
+ miniVisible=show;mini.classList.toggle('is-visible',show);mini.inert=!show;mini.setAttribute('aria-hidden',String(!show));
+ if(miniPause)miniPause.tabIndex=show?0:-1;
+}
+function requestMini(){if(miniFrame)return;miniFrame=requestAnimationFrame(()=>{miniFrame=0;syncMini()})}
+window.addEventListener('scroll',requestMini,{passive:true});
+window.addEventListener('resize',requestMini,{passive:true});
+if(miniPause)miniPause.addEventListener('click',()=>{manualPause();if(document.activeElement===miniPause){const h=document.querySelector('.view.active h1,.view.active h2');h?.focus({preventScroll:true})}});
+
 let lastMusic={track:current,kind:'named',time:0,src:albumSource,title:now.textContent,source:source.textContent};
 const isBackground=()=>!activeStory&&kind!=='voice';
 function rememberMusic(){if(isBackground()&&seekPending===null)lastMusic=snapshotBackground()}
@@ -44,6 +61,7 @@ function applyFilter(){
  $('#clear-filter').hidden=!selectedGroup&&!query;
 }
 function trackStates(){
+ if(miniTitle&&miniTitle.textContent!==now.textContent)miniTitle.textContent=now.textContent;
  for(const b of $$('button.track[data-track]')){
   const active=b.dataset.track===current&&(!b.closest('.article')||activeStory),on=active&&!audio.paused,resume=active&&played;
   b.classList.toggle('current',active);b.classList.toggle('is-playing',on);b.setAttribute('aria-pressed',String(on));
@@ -57,7 +75,7 @@ function power(){
  player.classList.toggle('power-on',playing);player.classList.toggle('power-suspended',suspended);toggle.setAttribute('aria-checked',String(enabled));
  powerState.textContent=playing?'ON':suspended?'STANDBY':'OFF';powerLabel.textContent=playing?'Pause Avery’s music':suspended?'Turn off background music':'Play Avery’s music';toggle.setAttribute('aria-label',powerLabel.textContent);
  const state=$('#music-state');if(state)state.textContent=playing?'PLAYING':suspended?'STANDBY · STORY CLIP':'READY';
- trackStates();
+ trackStates();syncMini();
 }
 function closeMenu(){menu.hidden=true;menuButton.setAttribute('aria-expanded','false')}
 menuButton.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open))});
@@ -66,7 +84,7 @@ document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('
 function setPlayerMode(){
  // Keep the hi-fi in its original spot under the header; CSS makes it sticky only during playback.
  player.classList.toggle('compact',!home&&(audio.paused||!isBackground()));
- document.body.classList.toggle('audio-playing',isBackground()&&!audio.paused);
+ document.body.classList.toggle('audio-playing',isBackground()&&!audio.paused);requestMini();
 }
 function route({focus=true}={}){
  let id;try{id=decodeURIComponent(location.hash.slice(1)||'home')}catch{id='home'}

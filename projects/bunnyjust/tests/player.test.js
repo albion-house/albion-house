@@ -18,6 +18,7 @@ class El {
  closest(s){return s==='.article'&&this.story?this:null}
  focus(){}
  scrollIntoView(){}
+ getBoundingClientRect(){return {bottom:this.bottom??250}}
  showModal(){}
  close(){}
 }
@@ -42,12 +43,14 @@ function harness(){
  const ramps=[];
  const doc=new El();doc.documentElement=new El();doc.body=new El();
  doc.querySelector=get;doc.querySelectorAll=s=>s==='[data-track]'||s==='button.track[data-track]'?cards:s==='.view'?views:[];
- const win=new El();win.scrollTo=()=>{};win.location={hash:'#home'};
+ const win=new El();win.scrollTo=()=>{get('.player').bottom=250};win.location={hash:'#home'};
  win.AudioContext=class {constructor(){this.currentTime=0;this.destination={};this.state='running'}resume(){return Promise.resolve()}createGain(){return {gain:{cancelScheduledValues(){},setValueAtTime(){},linearRampToValueAtTime(v,t){ramps.push([v,t])}},connect(){return this}}}createMediaElementSource(){return {connect(node){return node}}}};
  get('#now-title').textContent='Example performance A';get('#now-source').textContent='Synthetic example';
- const ctx={document:doc,window:win,location:win.location,CSS:{escape:x=>x},performance:{now:()=>0},setInterval:()=>1,clearInterval(){},console};
- vm.createContext(ctx);vm.runInContext(src,ctx);
- return {audio,clipA,clipB,songB,mediaB,ramps,ctx,get,win,read:x=>vm.runInContext(x,ctx),click:b=>b.emit('click')};
+ const frames=[];const flush=()=>{while(frames.length)frames.shift()()};
+ get('#mini-player').inert=true;get('#mini-player').setAttribute('aria-hidden','true');get('#mini-pause').tabIndex=-1;get('#mini-title').textContent='Example performance A';
+ const ctx={document:doc,window:win,location:win.location,CSS:{escape:x=>x},performance:{now:()=>0},setInterval:()=>1,clearInterval(){},requestAnimationFrame:f=>{frames.push(f);return frames.length},console};
+ vm.createContext(ctx);vm.runInContext(src,ctx);flush();
+ return {audio,clipA,clipB,songB,mediaB,ramps,ctx,get,win,read:x=>vm.runInContext(x,ctx),click:b=>{b.emit('click');flush()},geometry:(bottom,event='scroll')=>{get('.player').bottom=bottom;win.emit(event);flush()}};
 }
 let h=harness();h.click(h.get('#hifi-toggle'));h.audio.tick(3.25);h.click(h.clipA);
 assert.equal(h.read('activeStory'),true);assert.equal(h.read('returnToMusic.time'),3.25);assert.equal(h.audio.src,'audio/demo-voice-1.wav');
@@ -72,3 +75,20 @@ h=harness();h.click(h.get('#hifi-toggle'));h.get('#volume-level').value='50';h.g
 h.get('#song-seek').value='50';h.get('#song-seek').emit('input');assert.equal(h.audio.currentTime,4);
 h.click(h.clipA);assert.equal(h.get('#song-seek').disabled,true);h.audio.end();assert.equal(h.audio.currentTime,4);assert.ok(h.ramps.some(([v,t])=>v===0.5&&t>0));
 console.log('PASS volume and per-track seek stay music-only and fade restores selected volume');
+h=harness();const mini=()=>h.get('#mini-player'),pause=()=>h.get('#mini-pause');
+assert.equal(mini().classList.contains('is-visible'),false);assert.equal(mini().inert,true);assert.equal(pause().tabIndex,-1);
+h.click(h.get('#hifi-toggle'));assert.equal(mini().classList.contains('is-visible'),false);
+h.geometry(32);assert.equal(mini().classList.contains('is-visible'),false);h.geometry(27);
+assert.equal(mini().classList.contains('is-visible'),true);assert.equal(mini().inert,false);assert.equal(mini().getAttribute('aria-hidden'),'false');assert.equal(pause().tabIndex,0);
+h.geometry(50,'resize');assert.equal(mini().classList.contains('is-visible'),true);
+h.geometry(76,'resize');assert.equal(mini().classList.contains('is-visible'),false);assert.equal(mini().inert,true);
+console.log('PASS mini-player scroll/resize threshold, hysteresis, and accessible hidden state');
+h.geometry(0);assert.equal(mini().classList.contains('is-visible'),true);h.audio.tick(8.1);assert.equal(h.get('#mini-title').textContent,'Example performance B');
+h.click(h.clipA);assert.equal(mini().classList.contains('is-visible'),false);
+h.audio.end();assert.equal(mini().classList.contains('is-visible'),true);
+h.click(pause());assert.equal(h.audio.paused,true);assert.equal(mini().classList.contains('is-visible'),false);assert.equal(pause().tabIndex,-1);
+console.log('PASS mini-player title follows album, hides during story clip, returns on restored music, and Pause works');
+h=harness();h.click(h.clipA);h.geometry(0);assert.equal(mini().classList.contains('is-visible'),false);
+h.click(h.get('#hifi-toggle'));assert.equal(mini().classList.contains('is-visible'),true);
+h.win.location.hash='#second-story';h.win.emit('hashchange');h.geometry(250);assert.equal(mini().classList.contains('is-visible'),false);
+console.log('PASS standalone story never shows mini-player; route returning to top hides it');

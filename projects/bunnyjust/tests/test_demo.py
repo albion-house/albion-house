@@ -25,7 +25,7 @@ class DemoTests(unittest.TestCase):
             self.assertNotRegex(a,r'[:]|^/')
             self.assertTrue((ROOT/'dist'/a).exists(),a)
     def test_required_controls(self):
-        self.assertTrue({'home','stories','gallery','listening','main','demo-audio','now-title','now-source','player-status','hifi-toggle','power-state','power-label','menu-toggle','site-menu','song-progress','song-seek','volume-level','music-state','song-clock','prev-track','next-track','search','match-count','clear-filter','gallery-select','photo-dialog','photo-full','photo-caption','photo-close','full-photo-link','photo-source-link','family-contact','memory-form','memory-text','email-status'} <= self.scan.ids)
+        self.assertTrue({'home','stories','gallery','listening','main','demo-audio','now-title','now-source','player-status','hifi-toggle','power-state','power-label','menu-toggle','site-menu','mini-player','mini-title','mini-pause','song-progress','song-seek','volume-level','music-state','song-clock','prev-track','next-track','search','match-count','clear-filter','gallery-select','photo-dialog','photo-full','photo-caption','photo-close','full-photo-link','photo-source-link','family-contact','memory-form','memory-text','email-status'} <= self.scan.ids)
         self.assertTrue(all(s['id'] in self.scan.ids for s in self.data['stories']))
         self.assertEqual({t['id'] for t in self.data['tracks']},self.scan.tracks)
     def test_story_heading_metadata(self):
@@ -35,6 +35,13 @@ class DemoTests(unittest.TestCase):
         self.assertIn("Part I: Early years • Story 2 of 25",heads[1])
         self.assertIn("Part II: Later years • Story 4 of 25",heads[3])
         self.assertTrue(all('<a ' not in h for h in heads))
+    def test_mini_player_contract(self):
+        self.assertRegex(self.html,r'<aside id="mini-player"[^>]+aria-hidden="true" inert>')
+        self.assertRegex(self.html,r'<button id="mini-pause"[^>]+tabindex="-1"')
+        css=(ROOT/'ui/style.css').read_text()
+        self.assertRegex(css,r'\.player\.power-on\{position:relative;')
+        self.assertRegex(css,r'#mini-pause\{[^}]+min-height:44px;')
+        self.assertRegex(css,r'\.mini-player\{position:fixed;')
     def test_receiver_asset(self):
         import hashlib
         original=ROOT/'assets/hifi-receiver.jpg'
