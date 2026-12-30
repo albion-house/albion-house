@@ -1,0 +1,21 @@
+{
+  "display_name": "Avery Example",
+  "years": "Example years",
+  "title": "A Life in Sound",
+  "subtitle": "A fictional archive for interface development",
+  "intro": "This is a demonstration. All stories and illustrations are invented.",
+  "stories": [
+    {"id":"how-it-started","title":"How it started","section":"Foreword","chapter":"chapter-0","era":"Introduction","body":["This fictional introduction demonstrates how a short editorial story appears before the biography."],"image":"placeholder","tracks":[]},
+    {"id":"first-story","title":"An early memory","section":"Early years","chapter":"chapter-1","era":"Early years","body":["Avery is a made-up person. This sample chapter includes a placeholder image, a location illustration, and a silent clip to exercise the real player interface.","No real family history or recordings are included."],"image":"placeholder","map":true,"tracks":["demo-voice-1"]},
+    {"id":"second-story","title":"Making music","section":"Early years","chapter":"chapter-1","era":"Later years","body":["This invented second chapter demonstrates a separate story recording and a named performance card. They play generated silence, not recordings."],"image":"placeholder","tracks":["demo-voice-2","demo-track-2"]},
+    {"id":"last-story","title":"A lasting memory","section":"Later years","chapter":"chapter-2","era":"Later years","body":["This final fictional reading page demonstrates the end of the story sequence."],"image":"placeholder","tracks":["demo-track-3"]}
+  ],
+  "tracks": [
+    {"id":"demo-track-1","title":"Example performance A","kind":"named","start":0},
+    {"id":"demo-track-2","title":"Example performance B","kind":"named","start":8},
+    {"id":"demo-track-3","title":"Example performance C","kind":"named","start":16},
+    {"id":"demo-voice-1","title":"Example spoken clip A","kind":"voice","duration":4},
+    {"id":"demo-voice-2","title":"Example spoken clip B","kind":"voice","duration":4},
+    {"id":"demo-music-1","title":"Example additional performance","kind":"music","duration":4}
+  ]
+}
