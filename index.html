@@ -538,7 +538,8 @@ a:focus {
 #homeView .menu button:is(:hover,:focus-visible,:active), #homeView .featured-program:is(:hover,:focus-visible,:active), .panel button.back-home:is(:hover,:focus-visible,:active) { background:transparent;color:var(--ah-text);outline:none; }
 #homeView .menu button:is(:hover,:focus-visible,:active) .command-text, #homeView .featured-program:is(:hover,:focus-visible,:active) .command-text, .panel button.back-home:is(:hover,:focus-visible,:active) .command-text { background:var(--ah-text);color:var(--ah-screen); }
 #homeView .home-menu-block { padding-bottom:1.35em; margin-bottom:1.35em; border-bottom:1px solid var(--ah-rule); }
-#homeView .featured-art img, #homeView .venorn-program img { filter:url(#site-phosphor); }
+#homeView .featured-art img, #homeView .venorn-program img, #homeView .catalog-thumb { filter:url(#site-phosphor); }
+ #homeView .catalog-thumb {display:block;width:100%;height:auto;image-rendering:pixelated;}
 /* IIe catalogue: blog-sized command lettering with invisible, finger-sized targets. */
 #homeView .title-box { margin-bottom:1.6em; }
 #homeView .menu-title { margin:0 0 .35em 1em; font-size:clamp(13px,3.5vw,16px); }
@@ -639,6 +640,22 @@ a:focus {
             <span class="command"><span class="command-text" id="venorn-command">V - RUN VENORN</span></span>
           </div>
         </a>
+        <a id="bunny" class="featured-program" href="/bunnyjust/" aria-labelledby="bunny-command" aria-describedby="bunny-description">
+          <img class="catalog-thumb" src="/assets/bunny-just-organ-iie.png" width="280" height="192" alt="Green-screen illustration of Bunny Just playing the organ in her sunglasses.">
+          <div>
+            <h2 id="bunny-title">BUNNY JUST</h2>
+            <p id="bunny-description">Ninety-nine years of music, told in her own words.</p>
+            <span class="command"><span class="command-text" id="bunny-command">J - OPEN ARCHIVE</span></span>
+          </div>
+        </a>
+        <a id="values-sorter" class="featured-program" href="https://values-sorter.matadorian-gray.chatgpt.site/" aria-labelledby="values-sorter-command" aria-describedby="values-sorter-description">
+          <img class="catalog-thumb" src="/assets/values-sorter-iie.png" width="280" height="192" alt="Five selected cards in front of a pile of unsorted cards.">
+          <div>
+            <h2 id="values-sorter-title">VALUES SORTER</h2>
+            <p id="values-sorter-description">Find the five values that matter most to you.</p>
+            <span class="command"><span class="command-text" id="values-sorter-command">S - RUN VALUES SORTER</span></span>
+          </div>
+        </a>
         <div class="home-command">
         <div class="help-line" id="home-help">(FOR HELP, ENTER "?")</div>
         <div class="prompt-line">SELECT AN OPTION OR TYPE A COMMAND</div>
@@ -681,6 +698,8 @@ a:focus {
         <div class="spacer"></div>
         <div class="line indent">W&nbsp;&nbsp;RUN WINTER COMMUTE.</div>
         <div class="line indent">V&nbsp;&nbsp;RUN VENORN.</div>
+        <div class="line indent">J&nbsp;&nbsp;OPEN BUNNY JUST.</div>
+        <div class="line indent">S&nbsp;&nbsp;RUN VALUES SORTER.</div>
         <div class="line indent">A&nbsp;&nbsp;READ ABOUT FILE.</div>
         <div class="line indent">C&nbsp;&nbsp;READ CONTACT FILE.</div>
         <div class="line indent">B&nbsp;&nbsp;CATALOG BLOG.</div>
@@ -784,6 +803,15 @@ function handleCommand(value) {
 
   if (["run killbox", "killbox", "killbox program"].includes(v)) {
     runKillbox();
+    return;
+  }
+
+  if (["j", "bunny", "bunny just", "open bunny just", "open archive"].includes(v)) {
+    window.location.href = "/bunnyjust/";
+    return;
+  }
+  if (["s", "values sorter", "run values sorter", "play values sorter"].includes(v)) {
+    window.location.href = "https://values-sorter.matadorian-gray.chatgpt.site/";
     return;
   }
 

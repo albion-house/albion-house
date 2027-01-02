@@ -81,3 +81,8 @@ test('normal Home menu command routes and panel navigation stay intact', () => {
   f.handle('home'); f.handle('blog'); f.handle('winter commute'); f.handle('v');
   assert.deepEqual(f.redirects, ['./blog/', 'https://winter-commute.matadorian-gray.chatgpt.site', 'https://albion-house.github.io/venorn/']);
 });
+
+test('showcase commands open Bunny and Values Sorter without collisions', () => {
+ const f=fixture(); f.handle('j'); f.handle('s'); f.handle('b');
+ assert.deepEqual(f.redirects,['/bunnyjust/','https://values-sorter.matadorian-gray.chatgpt.site/','./blog/']);
+});
