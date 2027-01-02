@@ -645,7 +645,7 @@ a:focus {
           <div>
             <h2 id="bunny-title">BUNNY JUST</h2>
             <p id="bunny-description">Ninety-nine years of music, told in her own words.</p>
-            <span class="command"><span class="command-text" id="bunny-command">J - OPEN ARCHIVE</span></span>
+            <span class="command"><span class="command-text" id="bunny-command">J - EXPLORE THE ARCHIVE</span></span>
           </div>
         </a>
         <a id="values-sorter" class="featured-program" href="https://values-sorter.matadorian-gray.chatgpt.site/" aria-labelledby="values-sorter-command" aria-describedby="values-sorter-description">
@@ -806,7 +806,7 @@ function handleCommand(value) {
     return;
   }
 
-  if (["j", "bunny", "bunny just", "open bunny just", "open archive"].includes(v)) {
+  if (["j", "bunny", "bunny just", "open bunny just", "open archive", "explore the archive"].includes(v)) {
     window.location.href = "/bunnyjust/";
     return;
   }
